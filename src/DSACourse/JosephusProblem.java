@@ -1,28 +1,25 @@
 package DSACourse;
 
-import java.util.LinkedList;
-import java.util.Queue;
-import java.util.Stack;
-
 public class JosephusProblem {
-    public int josephus(int n, int k) {
-        // code here
-        Queue<String> queue = new LinkedList<>();
-        Stack stack = new Stack<>();
-        String
-        int res = 0;
+    public static int josephus(int N, int k) {
 
-        //  1 2 3 4 5 , k = 1
-        for (int i = 2; i <= n; i++) {
-            res = (res + k) % i;
+        int i = 1, winner = 0;
+
+        while (i <= N) {
+
+            winner = (winner + k) % i;
+            i++;
         }
 
-        return res + 1;
-
+        return winner + 1;
     }
-    public static void main(String[] args) {
-        JosephusProblem problem = new JosephusProblem();
-       int win =  problem.josephus(5,2);
-        System.out.println(win);
+
+
+
+    public static void main (String[] args) {
+
+        int N = 7, k = 3;
+        int ans = josephus(N, k);
+        System.out.println(ans);
     }
 }
