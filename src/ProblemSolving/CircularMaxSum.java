@@ -1,4 +1,4 @@
-package DSACourse;
+package ProblemSolving;
 
 public class CircularMaxSum {
     public static int maxSubarraySumCircular(int[] nums) {

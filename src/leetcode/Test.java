@@ -34,6 +34,7 @@ public class Test {
     }
     public static void main(String[] args) {
         Test test = new Test();
-        test.isMatch("aab","c*a*b");
+       boolean match =  test.isMatch("aab","c*a*b");
+       System.out.println("Match result: " + match);
     }
 }

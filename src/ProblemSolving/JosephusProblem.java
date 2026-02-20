@@ -1,4 +1,4 @@
-package DSACourse;
+package ProblemSolving;
 
 public class JosephusProblem {
     public static int josephus(int N, int k) {

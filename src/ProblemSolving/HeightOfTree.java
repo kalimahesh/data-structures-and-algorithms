@@ -1,4 +1,4 @@
-package DSACourse;
+package ProblemSolving;
 
 class Node {
     int data;

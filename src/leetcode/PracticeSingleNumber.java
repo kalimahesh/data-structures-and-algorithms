@@ -3,28 +3,50 @@ package leetcode;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * LeetCode 136: Single Number
+ * 
+ * Problem: Given a non-empty array where every element appears twice except one.
+ * Find the single element that appears only once.
+ * 
+ * Time Complexity: O(n)
+ * Space Complexity: O(n)
+ * 
+ * Note: This is solved more efficiently using XOR (O(1) space)
+ */
 public class PracticeSingleNumber {
-    public static int PracticeSingleNumber(int[] nums) {
-        HashMap<Integer, Integer> map = new HashMap<Integer, Integer>();
-        for (int i = 0; i < nums[i]; i++) {
+    
+    /**
+     * Finds single number using HashMap.
+     * 
+     * @param nums integer array where all elements appear twice except one
+     * @return the single number that appears only once
+     */
+    public static int singleNumber(int[] nums) {
+        HashMap<Integer, Integer> map = new HashMap<>();
+        
+        // Count occurrences of each number
+        for (int i = 0; i < nums.length; i++) {
             if (!map.containsKey(nums[i])) {
                 map.put(nums[i], 1);
             } else {
                 map.put(nums[i], map.get(nums[i]) + 1);
             }
         }
+        
+        // Find number with count 1
         for (Map.Entry<Integer, Integer> entry : map.entrySet()) {
             if (entry.getValue() == 1) {
-                System.out.println(entry.getKey());
                 return entry.getKey();
             }
         }
-   return 0;
+        return 0;
     }
 
-        public static void main (String[] args){
-            PracticeSingleNumber(new int[]{4, 1, 2, 1, 2});
-        }
+    public static void main(String[] args) {
+        int result = singleNumber(new int[]{4, 1, 2, 1, 2});
+        System.out.println("Single number: " + result);
     }
+}
 
 

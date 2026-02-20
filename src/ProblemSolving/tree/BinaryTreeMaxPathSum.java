@@ -1,4 +1,4 @@
-package DSACourse.tree;
+package ProblemSolving.tree;
 
 public class BinaryTreeMaxPathSum {
 

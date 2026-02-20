@@ -1,4 +1,4 @@
-package DSACourse;
+package ProblemSolving;
 
 import java.util.ArrayList;
 import java.util.List;

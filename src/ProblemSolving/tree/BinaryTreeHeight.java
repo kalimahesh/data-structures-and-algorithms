@@ -1,4 +1,4 @@
-package DSACourse.tree;
+package ProblemSolving.tree;
 
 import java.util.LinkedList;
 import java.util.Queue;

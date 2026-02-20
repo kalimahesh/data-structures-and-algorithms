@@ -1,30 +1,51 @@
 package leetcode;
 
-
+/**
+ * LeetCode 104: Maximum Depth of Binary Tree
+ * 
+ * Problem: Given a binary tree, find its maximum depth.
+ * Maximum depth is the longest path from root to leaf node.
+ * 
+ * Time Complexity: O(n) - visit each node once
+ * Space Complexity: O(h) - h is height, worst case O(n) for skewed tree
+ */
 public class MaxDepth {
 
-
+    /**
+     * Finds maximum depth of binary tree using DFS (recursive).
+     * 
+     * @param root root node of binary tree
+     * @return maximum depth of the tree
+     */
     public static int maxDepth(TreeNode root) {
-        // Base case: If the tree is empty, return 0
+        // Base case: empty tree
         if (root == null) {
             return 0;
         }
-        // Recursively find the depth of the left and right subtrees
+        
+        // Recursively find depth of left and right subtrees
         int leftDepth = maxDepth(root.left);
         int rightDepth = maxDepth(root.right);
 
-        // The depth of the current tree is the maximum of the two subtrees + 1
+        // Return maximum of two depths + 1 (current level)
         return Math.max(leftDepth, rightDepth) + 1;
     }
 
     public static void main(String[] args) {
-        TreeNode root = new TreeNode(1);                   // Root node
-        root.left = new TreeNode(2);                       // Left child of root
-        root.right = new TreeNode(3);                      // Right child of root
-        root.left.left = new TreeNode(4);                  // Left child of node 2
-        root.left.right = new TreeNode(5);                 // Right child of node 2
+        // Build test tree:
+        //       1
+        //      / \
+        //     2   3
+        //    / \
+        //   4   5
+        
+        TreeNode root = new TreeNode(1);
+        root.left = new TreeNode(2);
+        root.right = new TreeNode(3);
+        root.left.left = new TreeNode(4);
+        root.left.right = new TreeNode(5);
 
-        int output =  maxDepth(root);
-        System.out.println(output);
+        int depth = maxDepth(root);
+        System.out.println("Maximum depth: " + depth);  // Output: 3
     }
 }

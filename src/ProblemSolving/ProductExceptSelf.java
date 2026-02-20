@@ -1,4 +1,4 @@
-package DSACourse;
+package ProblemSolving;
 
 public class ProductExceptSelf {
     public int[] productExceptSelf(int[] nums) {
